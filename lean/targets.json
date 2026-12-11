@@ -24,6 +24,30 @@
           "value": "它提供主定理中的 Catalan 部分（Catalan 指标取为多项式指标加一），把超几何多项式在奇数自变量处的奇偶性转化为多项式指标加二是否为 2 的幂这一条件。\n\n证明利用 Legendre 公式（阶乘中 2 的指数等于该数减去其二进制数位和）计算 Catalan 数的 2-adic 赋值，得到 Catalan 数的 2-adic 赋值等于其指标加一的二进制数位和再减一，它为零当且仅当指标加一的二进制只有一位非零数字。"
         }
       },
+      "review": {
+        "boundary_cases": "$m=0$: $C_0=1$, $m+1=1=2^0$, included.",
+        "correspondence": {
+          "conclusion": "$C_m$ odd $\\iff\\exists e,\\ m+1=2^e$.",
+          "correspondence": "`∀ m, Odd (catalan m) ↔ ∃ e : ℕ, m + 1 = 2^e` is Lemma 3 verbatim. 'Power of two' correctly allows e = 0, as the source requires because it says the proof 'also covers m = 0'. Mathlib's `catalan` agrees with the source's C_m = binom(2m,m)/(m+1). The lemma is classical (cited) but re-proved in the note and used as the key ingredient of the main theorem, so key_lemma is a fair role.",
+          "definitions": "$C_m=\\frac1{m+1}\\binom{2m}{m}$ (Mathlib `catalan`). 'Power of two' means $2^e$ with $e\\in\\mathbb N_0$.",
+          "hypotheses": "None.",
+          "reviewer": "site-review--1lgrHzvLDCTzDJo6mZA0B4g-j1QIHQjk4ASsyk7mU4",
+          "scope": "Original curated target direct-10e0d2d92ea34f0686ff10fd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For every $m\\ge0$, the Catalan number $C_m=\\frac1{m+1}\\binom{2m}{m}$ is odd if and only if $m+1=2^e$ for some integer $e\\ge0$."
+        },
+        "dependencies": "Legendre's formula $v_2(a!)=a-s_2(a)$.",
+        "domains": "$m\\in\\mathbb N_0$, $e\\in\\mathbb N_0$.",
+        "evidence": {
+          "audit_sha256": "c1a591c70db9a76371119de415b8a078a2a42686f6f61382aabede015b682985",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ba5c7673bcdf1e009130c47a96fb0f4ceb465efc7b57be2675e0d74a163bf8f"
+        },
+        "nonvacuity": "No hypotheses; $C_1=1$, $C_2=2$, $C_3=5$ illustrate both sides.",
+        "preparer": "site-publication-86a25b888c6699dcb86144020d376f743a94d6a5",
+        "reviewer": "site-review--1lgrHzvLDCTzDJo6mZA0B4g-j1QIHQjk4ASsyk7mU4",
+        "source_sha256": "c53ced26b0b0f02303d9e696a8cde2620138a39a9c7e51e6abbedf31c8d21f27",
+        "target_digest": "3e80be70a8e99bf37c0a385236fe0128ba7ec443ed3f5287d7e7b0a789d00c4b"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "86a25b888c6699dcb86144020d376f743a94d6a5",
         "sha256": "c53ced26b0b0f02303d9e696a8cde2620138a39a9c7e51e6abbedf31c8d21f27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e80be70a8e99bf37c0a385236fe0128ba7ec443ed3f5287d7e7b0a789d00c4b"
     }
   }

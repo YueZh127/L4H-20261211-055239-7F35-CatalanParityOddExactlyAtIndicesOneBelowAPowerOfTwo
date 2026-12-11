@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $m\\ge0$, the Catalan number $C_m=\\frac1{m+1}\\binom{2m}{m}$ is odd if and only if $m+1=2^e$ for some integer $e\\ge0$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Lemma 3 (Catalan parity): for every m ∈ ℕ, C_m = binom(2m, m)/(m+1) is odd\n-- iff m + 1 is a power of two.  Mathlib's `catalan m` equals\n-- `Nat.centralBinom m / (m + 1)` (lemma `catalan_eq_centralBinom_div`), an exact division.\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, Odd (catalan m) ↔ ∃ e : ℕ, m + 1 = 2 ^ e\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-86a25b888c6699dcb86144020d376f743a94d6a5",
+  "reading": {
+    "en": {
+      "contribution": "The proof computes the 2-adic valuation of the Catalan number using Legendre's formula, which states that the exponent of 2 in a factorial equals the number minus its binary digit sum. This shows that the 2-adic valuation of the Catalan number is one less than the binary digit sum of the successor of its index, which vanishes exactly when the index plus one has a single binary digit.",
+      "credit": "A classical result: Eğecioğlu (1983) and Deutsch–Sagan (Theorem 2.1; see also A000108). The note gives a self-contained proof by Haobo Ma and Wenlin Zhang.",
+      "motivation": "It supplies the Catalan ingredient of the main theorem (with the Catalan index taken one larger than the polynomial index), turning the parity of the hypergeometric polynomial at odd arguments into a power-of-two condition on the polynomial index plus two.",
+      "statement": "For every $m\\ge0$, the Catalan number $C_m=\\frac1{m+1}\\binom{2m}{m}$ is odd if and only if $m+1=2^e$ for some integer $e\\ge0$.",
+      "title": "Catalan parity: odd exactly at indices one below a power of two"
+    },
+    "zh": {
+      "contribution": "证明利用 Legendre 公式（阶乘中 2 的指数等于该数减去其二进制数位和）计算 Catalan 数的 2-adic 赋值，得到 Catalan 数的 2-adic 赋值等于其指标加一的二进制数位和再减一，它为零当且仅当指标加一的二进制只有一位非零数字。",
+      "credit": "这是经典结果：Eğecioğlu（1983）与 Deutsch–Sagan（定理 2.1；另见 A000108）。笔记中由 Haobo Ma 和 Wenlin Zhang 给出自洽的证明。",
+      "motivation": "它提供主定理中的 Catalan 部分（Catalan 指标取为多项式指标加一），把超几何多项式在奇数自变量处的奇偶性转化为多项式指标加二是否为 2 的幂这一条件。",
+      "statement": "对每个 $m\\ge0$，Catalan 数 $C_m=\\frac1{m+1}\\binom{2m}{m}$ 为奇数当且仅当存在整数 $e\\ge0$ 使 $m+1=2^e$。",
+      "title": "Catalan 数的奇偶性：恰在指标加一为 2 的幂时为奇数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055239-7F35-CatalanParityOddExactlyAtIndicesOneBelowAPowerOfTwo",
+  "review_scope": {
+    "boundary_cases": "$m=0$: $C_0=1$, $m+1=1=2^0$, included.",
+    "correspondence": {
+      "conclusion": "$C_m$ odd $\\iff\\exists e,\\ m+1=2^e$.",
+      "correspondence": "`∀ m, Odd (catalan m) ↔ ∃ e : ℕ, m + 1 = 2^e` is Lemma 3 verbatim. 'Power of two' correctly allows e = 0, as the source requires because it says the proof 'also covers m = 0'. Mathlib's `catalan` agrees with the source's C_m = binom(2m,m)/(m+1). The lemma is classical (cited) but re-proved in the note and used as the key ingredient of the main theorem, so key_lemma is a fair role.",
+      "definitions": "$C_m=\\frac1{m+1}\\binom{2m}{m}$ (Mathlib `catalan`). 'Power of two' means $2^e$ with $e\\in\\mathbb N_0$.",
+      "hypotheses": "None.",
+      "reviewer": "site-review--1lgrHzvLDCTzDJo6mZA0B4g-j1QIHQjk4ASsyk7mU4",
+      "scope": "Original curated target direct-10e0d2d92ea34f0686ff10fd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For every $m\\ge0$, the Catalan number $C_m=\\frac1{m+1}\\binom{2m}{m}$ is odd if and only if $m+1=2^e$ for some integer $e\\ge0$."
+    },
+    "dependencies": "Legendre's formula $v_2(a!)=a-s_2(a)$.",
+    "domains": "$m\\in\\mathbb N_0$, $e\\in\\mathbb N_0$.",
+    "nonvacuity": "No hypotheses; $C_1=1$, $C_2=2$, $C_3=5$ illustrate both sides.",
+    "preparer": "site-publication-86a25b888c6699dcb86144020d376f743a94d6a5",
+    "reviewer": "site-review--1lgrHzvLDCTzDJo6mZA0B4g-j1QIHQjk4ASsyk7mU4",
+    "source_sha256": "c53ced26b0b0f02303d9e696a8cde2620138a39a9c7e51e6abbedf31c8d21f27",
+    "target_digest": "3e80be70a8e99bf37c0a385236fe0128ba7ec443ed3f5287d7e7b0a789d00c4b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 126",
+    "path": "README.md",
+    "prior_credit": "A classical result: Eğecioğlu (1983) and Deutsch–Sagan (Theorem 2.1; see also A000108). The note gives a self-contained proof by Haobo Ma and Wenlin Zhang.",
+    "revision": "86a25b888c6699dcb86144020d376f743a94d6a5",
+    "sha256": "c53ced26b0b0f02303d9e696a8cde2620138a39a9c7e51e6abbedf31c8d21f27"
+  },
+  "source_digest": "c53ced26b0b0f02303d9e696a8cde2620138a39a9c7e51e6abbedf31c8d21f27",
+  "sources": {
+    "README.md": {
+      "sha256": "c53ced26b0b0f02303d9e696a8cde2620138a39a9c7e51e6abbedf31c8d21f27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Lemma 3 (Catalan parity): for every m ∈ ℕ, C_m = binom(2m, m)/(m+1) is odd\n-- iff m + 1 is a power of two.  Mathlib's `catalan m` equals\n-- `Nat.centralBinom m / (m + 1)` (lemma `catalan_eq_centralBinom_div`), an exact division.\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, Odd (catalan m) ↔ ∃ e : ℕ, m + 1 = 2 ^ e\n",
+    "state": "preparing",
+    "target_digest": "3e80be70a8e99bf37c0a385236fe0128ba7ec443ed3f5287d7e7b0a789d00c4b"
+  },
+  "target_id": "proposition"
+}

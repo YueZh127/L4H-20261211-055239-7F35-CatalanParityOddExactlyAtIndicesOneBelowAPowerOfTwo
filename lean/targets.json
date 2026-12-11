@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055239-7F35-CatalanParityOddExactlyAtIndicesOneBelowAPowerOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every $m\\ge0$, the Catalan number $C_m=\\frac1{m+1}\\binom{2m}{m}$ is odd if and only if $m+1=2^e$ for some integer $e\\ge0$.",
+          "title": "Catalan parity: odd exactly at indices one below a power of two",
+          "value": "It supplies the Catalan ingredient of the main theorem (with the Catalan index taken one larger than the polynomial index), turning the parity of the hypergeometric polynomial at odd arguments into a power-of-two condition on the polynomial index plus two.\n\nThe proof computes the 2-adic valuation of the Catalan number using Legendre's formula, which states that the exponent of 2 in a factorial equals the number minus its binary digit sum. This shows that the 2-adic valuation of the Catalan number is one less than the binary digit sum of the successor of its index, which vanishes exactly when the index plus one has a single binary digit."
+        },
+        "zh": {
+          "statement": "对每个 $m\\ge0$，Catalan 数 $C_m=\\frac1{m+1}\\binom{2m}{m}$ 为奇数当且仅当存在整数 $e\\ge0$ 使 $m+1=2^e$。",
+          "title": "Catalan 数的奇偶性：恰在指标加一为 2 的幂时为奇数",
+          "value": "它提供主定理中的 Catalan 部分（Catalan 指标取为多项式指标加一），把超几何多项式在奇数自变量处的奇偶性转化为多项式指标加二是否为 2 的幂这一条件。\n\n证明利用 Legendre 公式（阶乘中 2 的指数等于该数减去其二进制数位和）计算 Catalan 数的 2-adic 赋值，得到 Catalan 数的 2-adic 赋值等于其指标加一的二进制数位和再减一，它为零当且仅当指标加一的二进制只有一位非零数字。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 126",
+        "path": "README.md",
+        "prior_credit": "A classical result: Eğecioğlu (1983) and Deutsch–Sagan (Theorem 2.1; see also A000108). The note gives a self-contained proof by Haobo Ma and Wenlin Zhang.",
+        "revision": "86a25b888c6699dcb86144020d376f743a94d6a5",
+        "sha256": "c53ced26b0b0f02303d9e696a8cde2620138a39a9c7e51e6abbedf31c8d21f27"
+      },
+      "state": "preparing",
+      "target_digest": "3e80be70a8e99bf37c0a385236fe0128ba7ec443ed3f5287d7e7b0a789d00c4b"
+    }
+  }
 }
